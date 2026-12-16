@@ -38,7 +38,7 @@
     <!-- MAIN CONTENT -->
     <main class="container">
 
-        <!-- SECTION 1: KETERSEDIAAN SLOT -->
+        <!-- KETERSEDIAAN SLOT -->
         <section id="slots">
             <div class="section-header">
                 <div>
@@ -59,10 +59,10 @@
             </div>
         </section>
 
-        <!-- SECTION 2: FORMULIR BOOKING & RINGKASAN BIAYA -->
+        <!-- BOOKING & RINGKASAN BIAYA -->
         <section id="booking" class="booking-layout">
             
-            <!-- Kiri: Form Booking -->
+            <!--  Form Booking -->
             <div class="cyber-panel border-cyan">
                 <h2 class="section-title font-cyber mb-20">
                     <span class="bar-pink"></span>
@@ -131,7 +131,7 @@
                 </form>
             </div>
 
-            <!-- Kanan: Ringkasan Biaya -->
+            <!--  Biaya -->
             <div class="cyber-panel border-pink">
                 <h2 class="section-title font-cyber">
                     <span class="bar-cyan"></span>
@@ -161,12 +161,12 @@
         </section>
     </main>
 
-    <!-- MODAL PEMBAYARAN -->
+    <!--  PEMBAYARAN -->
     <div id="paymentModal" class="modal-overlay">
         <div class="modal-box">
             <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
 
-            <!-- Step 1: Tagihan & QRIS -->
+            <!-- Tagihan & QRIS -->
             <div id="paymentStep1">
                 <span class="badge font-cyber">INVOICE #CYB-<span id="invoiceId">8821</span></span>
                 <h3 class="font-cyber modal-title">SELESAIKAN PEMBAYARAN</h3>
@@ -191,7 +191,7 @@
                 <button type="button" onclick="confirmPayment()" class="cyber-btn cyber-btn-cyan w-full">SAYA SUDAH BAYAR</button>
             </div>
 
-            <!-- Step 2: Konfirmasi Sukses -->
+            <!-- Konfirmasi Pembayaran -->
             <div id="paymentStep2" class="text-center hidden">
                 <div class="success-icon">✓</div>
                 <h3 class="font-cyber success-title">BOOKING TERKONFIRMASI!</h3>

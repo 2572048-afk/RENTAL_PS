@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER-PLAY // Rental PS5 & PS4 Pro</title>
+    <!-- Font Cyberpunk dari Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Koneksi ke file style.css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo font-cyber">
+                <div class="logo-accent"></div>
+                CYBER<span>PLAY</span>
+            </div>
+            <div class="nav-links">
+                <a href="#slots">STATUS SLOT</a>
+                <a href="#booking">BOOKING</a>
+            </div>
+            <a href="#booking" class="cyber-btn">BOOK NOW</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero container">
+        <span class="badge font-cyber">NEXT-GEN GAMING LOUNGE // BANDUNG</span>
+        <h1 class="font-cyber">LEVEL UP YOUR <span class="gradient-text">REALITY</span></h1>
+        <p>Sewa PlayStation 5 & PS4 Pro dengan layar 4K 120Hz dan kursi gaming ergonomis. Cek ketersediaan bilik secara langsung dan kunci slotmu sekarang!</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- SECTION 1: KETERSEDIAAN SLOT -->
+        <section id="slots">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title font-cyber">
+                        <span class="bar-cyan"></span>
+                        KETERSEDIAAN SLOT REAL-TIME
+                    </h2>
+                    <p class="subtitle">Klik bilik yang berstatus <strong class="text-cyan">AVAILABLE</strong> untuk langsung mengisi formulir.</p>
+                </div>
+                <div class="legend">
+                    <span class="legend-item"><span class="dot dot-cyan"></span> Available</span>
+                    <span class="legend-item"><span class="dot dot-pink"></span> In-Use / Booked</span>
+                </div>
+            </div>
+
+            <div id="slotContainer" class="slot-grid">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: FORMULIR BOOKING & RINGKASAN BIAYA -->
+        <section id="booking" class="booking-layout">
+            
+            <!-- Kiri: Form Booking -->
+            <div class="cyber-panel border-cyan">
+                <h2 class="section-title font-cyber mb-20">
+                    <span class="bar-pink"></span>
+                    FORMULIR BOOKING UNIT
+                </h2>
+
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">NAMA GAMER / PEMESAN</label>
+                            <input type="text" id="customerName" class="form-control" required placeholder="Contoh: V / Johnny">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">NO. WHATSAPP</label>
+                            <input type="tel" id="customerPhone" class="form-control" required placeholder="0812xxxxxxxx">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="unitSelect">PILIH SLOT UNIT</label>
+                            <select id="unitSelect" class="form-control" required>
+                                <!-- Diisi otomatis oleh JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTime">TANGGAL & JAM MAIN</label>
+                            <input type="datetime-local" id="bookingTime" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duration">DURASI SEWA (JAM)</label>
+                            <input type="number" id="duration" class="form-control" min="1" max="12" value="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="extraController">EXTRA STIK (RP 5.000/JAM)</label>
+                            <select id="extraController" class="form-control">
+                                <option value="0">Standar (2 Stik)</option>
+                                <option value="1">+1 Stik (Total 3 Stik)</option>
+                                <option value="2">+2 Stik (Total 4 Stik)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>METODE PEMBAYARAN</label>
+                        <div class="payment-methods">
+                            <label class="pay-option">
+                                <input type="radio" name="paymentMethod" value="QRIS (GoPay/OVO/Dana)" checked>
+                                <span class="pay-box">QRIS / E-WALLET</span>
+                            </label>
+                            <label class="pay-option">
+                                <input type="radio" name="paymentMethod" value="Transfer Bank (BCA/Mandiri)">
+                                <span class="pay-box">TRANSFER BANK</span>
+                            </label>
+                            <label class="pay-option">
+                                <input type="radio" name="paymentMethod" value="Bayar di Kasir (DP 50%)">
+                                <span class="pay-box">BAYAR DI KASIR</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cyber-btn w-full">LANJUT KE PEMBAYARAN</button>
+                </form>
+            </div>
+
+            <!-- Kanan: Ringkasan Biaya -->
+            <div class="cyber-panel border-pink">
+                <h2 class="section-title font-cyber">
+                    <span class="bar-cyan"></span>
+                    ESTIMASI BIAYA
+                </h2>
+
+                <ul class="summary-list">
+                    <li><span>Unit Terpilih:</span> <strong id="summaryUnit">-</strong></li>
+                    <li><span>Tarif per Jam:</span> <strong id="summaryRate">Rp 0</strong></li>
+                    <li><span>Durasi:</span> <strong id="summaryDuration">2 Jam</strong></li>
+                    <li><span>Extra Stik:</span> <strong id="summaryExtra">Rp 0</strong></li>
+                </ul>
+
+                <div class="summary-total">
+                    <span class="font-cyber">TOTAL BAYAR</span>
+                    <span id="summaryTotal" class="font-cyber">Rp 0</span>
+                </div>
+
+                <div class="info-box">
+                    <strong>INFO FASILITAS:</strong>
+                    • Gratis minuman mineral untuk booking minimal 3 jam.<br>
+                    • Toleransi keterlambatan check-in maksimal 15 menit.<br>
+                    • Game: FC 26, eFootball, GTA V, Tekken 8, Cyberpunk 2077, Spider-Man 2.
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- MODAL PEMBAYARAN -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-box">
+            <button type="button" class="close-btn" onclick="closeModal()">&times;</button>
+
+            <!-- Step 1: Tagihan & QRIS -->
+            <div id="paymentStep1">
+                <span class="badge font-cyber">INVOICE #CYB-<span id="invoiceId">8821</span></span>
+                <h3 class="font-cyber modal-title">SELESAIKAN PEMBAYARAN</h3>
+                
+                <ul class="summary-list modal-summary">
+                    <li><span>Nama:</span> <strong id="modalName">-</strong></li>
+                    <li><span>Unit:</span> <strong id="modalUnit">-</strong></li>
+                    <li><span>Waktu:</span> <strong id="modalTime">-</strong></li>
+                    <li><span>Metode:</span> <strong id="modalMethod">-</strong></li>
+                </ul>
+
+                <div class="summary-total mt-14">
+                    <span>TAGIHAN:</span>
+                    <span id="modalTotal" class="font-cyber">Rp 0</span>
+                </div>
+
+                <div class="qris-placeholder">
+                    <div class="qris-grid"></div>
+                    <small class="qris-label">SCAN QRIS CYBERPLAY LOUNGE</small>
+                </div>
+
+                <button type="button" onclick="confirmPayment()" class="cyber-btn cyber-btn-cyan w-full">SAYA SUDAH BAYAR</button>
+            </div>
+
+            <!-- Step 2: Konfirmasi Sukses -->
+            <div id="paymentStep2" class="text-center hidden">
+                <div class="success-icon">✓</div>
+                <h3 class="font-cyber success-title">BOOKING TERKONFIRMASI!</h3>
+                <p class="success-desc">
+                    Slot Anda otomatis dikunci di sistem kami. Tunjukkan layar ini ke operator saat tiba di lokasi.
+                </p>
+                <button type="button" onclick="closeModal()" class="cyber-btn w-full">SELESAI</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 CYBERPLAY GAMING LOUNGE. ALL SYSTEMS OPERATIONAL.
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let slots = [
+            { id: 'PS5-01', name: 'VIP Pod 01 - PS5', spec: 'OLED 55" 4K 120Hz + Sofa', rate: 25000, status: 'available', endTime: null },
+    ]
